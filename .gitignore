@@ -1,0 +1,10 @@
+bin/
+obj/
+*.exe
+*.dll
+*.zip
+*.log
+*.pdb
+*.user
+*.partial
+.vs/
