@@ -1,10 +1,10 @@
 # Stationeers One-Click — BepInEx + LaunchPad
 
-**One installer. Two modding tools. No first launch.**
+**[Stationeers One-Click download page and setup guide](https://stationeersoneclick.github.io/Stationeers-One-Click/)**
 
 Install **BepInEx 5** and the **Stationeers LaunchPad** client together on Windows. Stationeers One-Click finds your Steam library, creates the plugin folder and installs both packages while the game stays closed.
 
-**[Download the Windows x64 installer](../../releases/latest/download/Stationeers-Setup.exe)** · [ZIP with instructions](../../releases/latest/download/Stationeers-Setup.zip) · [Release notes and checksums](../../releases/latest)
+[Download the Windows x64 installer](https://github.com/StationeersOneClick/Stationeers-One-Click/releases/latest/download/Stationeers-Setup.exe) · [ZIP with instructions](https://github.com/StationeersOneClick/Stationeers-One-Click/releases/latest/download/Stationeers-Setup.zip) · [Release notes and checksums](https://github.com/StationeersOneClick/Stationeers-One-Click/releases/latest)
 
 ## How to install BepInEx and LaunchPad for Stationeers
 
