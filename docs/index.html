@@ -1,0 +1,169 @@
+---
+layout: null
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stationeers One-Click | BepInEx + LaunchPad Installer for Windows</title>
+  <meta name="description" content="Install BepInEx 5 and LaunchPad for Stationeers on Windows. This free installer finds your Steam folder and sets up both packages without opening the game.">
+  <meta name="theme-color" content="#0d1e30">
+  <meta name="referrer" content="no-referrer">
+  <link rel="canonical" href="{{ site.github.url | replace: 'http://', 'https://' }}/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ site.github.url | replace: 'http://', 'https://' }}/">
+  <meta property="og:title" content="Stationeers One-Click | BepInEx 5 and LaunchPad Installer">
+  <meta property="og:description" content="Set up both packages in your Windows Steam library while Stationeers stays closed.">
+  <meta property="og:image" content="{{ site.github.url | replace: 'http://', 'https://' }}/installed.png">
+  <meta property="og:image:alt" content="The Stationeers One-Click window after installing BepInEx 5 and LaunchPad">
+  <link rel="stylesheet" href="styles.css">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="sitemap" type="application/xml" href="sitemap.xml">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Stationeers One-Click",
+    "alternateName": "Stationeers BepInEx and LaunchPad Installer",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Windows x64",
+    "description": "A free Windows utility to install BepInEx 5 and LaunchPad together for the Steam version of Stationeers.",
+    "downloadUrl": "{{ site.github.repository_url }}/releases/latest/download/Stationeers-Setup.exe",
+    "url": "{{ site.github.url | replace: 'http://', 'https://' }}/",
+    "image": "{{ site.github.url | replace: 'http://', 'https://' }}/installed.png",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#download">Skip to download</a>
+  <header>
+    <nav class="wrap" aria-label="Main">
+      <a class="brand" href="./">
+        <svg width="47" height="42" viewBox="0 0 52 44" fill="none" aria-hidden="true">
+          <circle cx="26" cy="24" r="16" fill="#5edbd5"/>
+          <path d="M11 29Q26 26 39 14A16 16 0 0 1 11 29" fill="#1c9ba8"/>
+          <path d="M39 10C54 5 52 14 32 28S-3 43 9 29" stroke="#e4f9ff" stroke-width="2.6" stroke-linecap="round"/>
+          <circle cx="32" cy="4" r="3.3" fill="#ffb959"/>
+        </svg>
+        Stationeers One-Click
+      </a>
+      <div class="links">
+        <a href="#install">How to install</a>
+        <a href="#help">FAQ</a>
+        <a href="{{ site.github.repository_url }}">GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" id="download" aria-labelledby="heading">
+      <svg class="orbits" viewBox="0 0 1050 680" fill="none" aria-hidden="true">
+        <g stroke="#65cbc9" opacity=".29" transform="rotate(-27 640 331)">
+          <ellipse cx="640" cy="331" rx="592" ry="240"/>
+          <ellipse cx="640" cy="331" rx="632" ry="282"/>
+          <ellipse cx="640" cy="331" rx="695" ry="342"/>
+          <ellipse cx="640" cy="331" rx="753" ry="398" stroke-dasharray="3 8"/>
+        </g>
+        <g fill="#bcebea">
+          <circle cx="95" cy="226" r="1.7"/><circle cx="227" cy="183" r="1.1"/>
+          <circle cx="165" cy="63" r="1.3"/><circle cx="376" cy="35" r="1.8"/>
+          <circle cx="842" cy="211" r="2"/><circle cx="882" cy="191" r="1.3"/>
+          <circle cx="918" cy="226" r="1.1"/><circle cx="1002" cy="366" r="1.6"/>
+          <circle cx="801" cy="559" r="1.4"/><circle cx="891" cy="497" r="1.8"/>
+        </g>
+        <circle cx="211" cy="574" r="5" fill="#ffb959"/>
+        <circle cx="931" cy="83" r="7" fill="#5edbd5"/>
+      </svg>
+      <div class="wrap intro">
+        <div class="pitch">
+          <p class="label">Windows x64 <span>/</span> Steam client</p>
+          <h1 id="heading">Stationeers<br><em>One-Click</em></h1>
+          <p class="lead">Install <strong>BepInEx 5</strong> and <strong>LaunchPad</strong> in one click. This Windows mod installer finds your Steam library and sets up both tools while Stationeers stays closed.</p>
+          <div class="actions">
+            <a class="button primary" href="{{ site.github.repository_url }}/releases/latest/download/Stationeers-Setup.exe">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>
+              </svg>
+              Download installer
+            </a>
+            <a class="button secondary" href="{{ site.github.repository_url }}/releases/latest/download/Stationeers-Setup.zip">ZIP with guide</a>
+          </div>
+          <p class="note">Unsigned community utility. <a href="{{ site.github.repository_url }}/releases/latest">Release notes &amp; checksums</a></p>
+        </div>
+        <figure>
+          <img src="installed.png" width="610" height="538" alt="Stationeers One-Click shows four successful checks and Ready to play after installing BepInEx and LaunchPad.">
+          <figcaption>Example installation. Package versions may differ.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="wrap guide" id="install" aria-labelledby="steps">
+      <div>
+        <h2 id="steps">How to install BepInEx 5 and LaunchPad</h2>
+        <ol>
+          <li>
+            <h3>Close Stationeers and run setup</h3>
+            <p>Double-click <code>Stationeers-Setup.exe</code>. If you downloaded the ZIP, extract it first.</p>
+          </li>
+          <li>
+            <h3>Check the Steam folder</h3>
+            <p>On a fresh installation, setup starts automatically. If a loader is already installed, review the folder and select <strong>Check and install</strong>.</p>
+          </li>
+          <li>
+            <h3>Look for “Ready to play”</h3>
+            <p>Select <strong>Finish</strong>. The next time you start Stationeers from Steam, look for LaunchPad at the bottom of the loading screen.</p>
+          </li>
+        </ol>
+      </div>
+      <aside aria-labelledby="needs">
+        <h3 id="needs">System requirements</h3>
+        <ul>
+          <li>64-bit Windows</li>
+          <li>.NET Framework 4.7.2 or later</li>
+          <li>Stationeers installed through Steam</li>
+          <li>Write access to the game folder</li>
+          <li>Internet access to GitHub</li>
+        </ul>
+        <p>This installer is for the game client. Dedicated servers need a separate package.</p>
+      </aside>
+    </section>
+    <section class="help" id="help" aria-labelledby="faq">
+      <div class="wrap questions">
+        <h2 id="faq">FAQ &amp; troubleshooting</h2>
+        <div>
+          <details open>
+            <summary>What if setup can’t find Stationeers?</summary>
+            <p>Right-click Stationeers in your Steam library and choose <strong>Manage → Browse local files</strong>. In the setup file picker, select <code>rocketstation.exe</code> from that folder.</p>
+          </details>
+          <details>
+            <summary>Where does LaunchPad go?</summary>
+            <p>Setup installs BepInEx beside <code>rocketstation.exe</code> and extracts the LaunchPad client into <code>BepInEx\plugins\StationeersLaunchPad</code>. It creates the plugin, configuration and patcher folders. BepInEx generates its configuration and log when you next play.</p>
+          </details>
+          <details>
+            <summary>How do I update an existing installation?</summary>
+            <p>Close the game, run setup again and choose <strong>Check and install</strong>. It skips matching files, keeps your other plugins and backs up files it replaces.</p>
+          </details>
+          <details>
+            <summary>What if setup detects a conflicting loader?</summary>
+            <p>Move the old StationeersMods loader or duplicate LaunchPad copy outside <code>BepInEx\plugins</code> and retry. Keep <code>StationeersMods.Interface.dll</code> and <code>StationeersMods.Shared.dll</code> inside the LaunchPad folder. Those files belong there.</p>
+          </details>
+          <details>
+            <summary>Where can I find the setup log and backups?</summary>
+            <p>Paste <code>%LOCALAPPDATA%\StationeersSetup</code> into File Explorer. Open the latest dated folder for the log and downloads. If files were replaced, their previous versions are in <code>Backup</code>. Close Stationeers before restoring files.</p>
+          </details>
+          <details>
+            <summary>Why does Windows show an unknown publisher?</summary>
+            <p>This independent community installer is unsigned. Review its <a href="{{ site.github.repository_url }}">source code</a> and compare the download’s SHA-256 hash with the <a href="{{ site.github.repository_url }}/releases/latest">published checksums</a> before running it. Setup downloads the latest stable packages from each project’s official GitHub releases.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <p>Stationeers One-Click <span>·</span> Independent community project</p>
+      <a href="#download">Back to downloads <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>
