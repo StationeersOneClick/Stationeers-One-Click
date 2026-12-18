@@ -6,18 +6,18 @@ layout: null
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Stationeers One-Click | BepInEx + LaunchPad Installer for Windows</title>
-  <meta name="description" content="Install BepInEx 5 and LaunchPad for Stationeers on Windows. This free installer finds your Steam folder and sets up both packages without opening the game.">
+  <title>Stationeers One-Click | BepInEx + LaunchPad for Windows &amp; Linux</title>
+  <meta name="description" content="Download the free Stationeers BepInEx 5 and LaunchPad installer for Windows, Linux and Steam Deck. Find your Steam folder and set up Proton with the game closed.">
   <meta name="theme-color" content="#0d1e30">
   <meta name="referrer" content="no-referrer">
   <link rel="canonical" href="{{ site.github.url | replace: 'http://', 'https://' }}/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="{{ site.github.url | replace: 'http://', 'https://' }}/">
   <meta property="og:title" content="Stationeers One-Click | BepInEx 5 and LaunchPad Installer">
-  <meta property="og:description" content="Set up both packages in your Windows Steam library while Stationeers stays closed.">
+  <meta property="og:description" content="Install both tools with Stationeers closed. Choose Windows or use Proton on Linux and Steam Deck.">
   <meta property="og:image" content="{{ site.github.url | replace: 'http://', 'https://' }}/installed.png">
   <meta property="og:image:alt" content="The Stationeers One-Click window after installing BepInEx 5 and LaunchPad">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=1.2.0">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <link rel="sitemap" type="application/xml" href="sitemap.xml">
   <script type="application/ld+json">
@@ -27,9 +27,12 @@ layout: null
     "name": "Stationeers One-Click",
     "alternateName": "Stationeers BepInEx and LaunchPad Installer",
     "applicationCategory": "UtilitiesApplication",
-    "operatingSystem": "Windows x64",
-    "description": "A free Windows utility to install BepInEx 5 and LaunchPad together for the Steam version of Stationeers.",
-    "downloadUrl": "{{ site.github.repository_url }}/releases/latest/download/Stationeers-Setup.exe",
+    "operatingSystem": ["Windows x64", "Linux with Proton", "SteamOS with Proton"],
+    "description": "A free installer for BepInEx 5 and LaunchPad for the Stationeers Steam client on Windows, Linux and Steam Deck.",
+    "downloadUrl": [
+      "{{ site.github.repository_url }}/releases/latest/download/Stationeers-Setup.exe",
+      "{{ site.github.repository_url }}/releases/latest/download/Stationeers-Setup-Linux.tar.gz"
+    ],
     "url": "{{ site.github.url | replace: 'http://', 'https://' }}/",
     "image": "{{ site.github.url | replace: 'http://', 'https://' }}/installed.png",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
@@ -77,23 +80,34 @@ layout: null
       </svg>
       <div class="wrap intro">
         <div class="pitch">
-          <p class="label">Windows x64 <span>/</span> Steam client</p>
+          <p class="label">Steam client <span>/</span> Mod installer</p>
           <h1 id="heading">Stationeers<br><em>One-Click</em></h1>
-          <p class="lead">Install <strong>BepInEx 5</strong> and <strong>LaunchPad</strong> in one click. This Windows mod installer finds your Steam library and sets up both tools while Stationeers stays closed.</p>
+          <p class="lead">Install <strong>BepInEx 5</strong> and <strong>LaunchPad</strong> together. Setup finds your Steam library and installs both tools while Stationeers stays closed.</p>
           <div class="actions">
-            <a class="button primary" href="{{ site.github.repository_url }}/releases/latest/download/Stationeers-Setup.exe">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>
-              </svg>
-              Download installer
-            </a>
-            <a class="button secondary" href="{{ site.github.repository_url }}/releases/latest/download/Stationeers-Setup.zip">ZIP with guide</a>
+            <div>
+              <a class="button primary" href="{{ site.github.repository_url }}/releases/latest/download/Stationeers-Setup.exe" aria-label="Download Windows x64 installer, EXE, version 1.1.0">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>
+                </svg>
+                <span>Windows x64<small>EXE · v1.1.0</small></span>
+              </a>
+              <a class="alternate" href="{{ site.github.repository_url }}/releases/latest/download/Stationeers-Setup.zip">Windows ZIP with guide</a>
+            </div>
+            <div>
+              <a class="button secondary" href="{{ site.github.repository_url }}/releases/latest/download/Stationeers-Setup-Linux.tar.gz" aria-label="Download Linux and Steam Deck installer, tar.gz, version 1.2.0">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>
+                </svg>
+                <span>Linux &amp; Steam Deck<small>tar.gz · v1.2.0</small></span>
+              </a>
+              <a class="alternate" href="{{ site.github.repository_url }}/releases/latest/download/Stationeers-Setup-Linux.pyz">Linux Python file (.pyz)</a>
+            </div>
           </div>
-          <p class="note">Unsigned community utility. <a href="{{ site.github.repository_url }}/releases/latest">Release notes &amp; checksums</a></p>
+          <p class="note">Unsigned utility <span>·</span> <a href="{{ site.github.repository_url }}/releases/latest">Release notes</a> <span>·</span> <a href="{{ site.github.repository_url }}/releases/latest/download/SHA256SUMS.txt">SHA-256 checksums</a></p>
         </div>
         <figure>
           <img src="installed.png" width="610" height="538" alt="Stationeers One-Click shows four successful checks and Ready to play after installing BepInEx and LaunchPad.">
-          <figcaption>Example installation. Package versions may differ.</figcaption>
+          <figcaption>Windows setup after installation. Package versions may differ.</figcaption>
         </figure>
       </div>
     </section>
@@ -102,24 +116,36 @@ layout: null
         <h2 id="steps">How to install BepInEx 5 and LaunchPad</h2>
         <ol>
           <li>
-            <h3>Close Stationeers and run setup</h3>
-            <p>Double-click <code>Stationeers-Setup.exe</code>. If you downloaded the ZIP, extract it first.</p>
+            <h3>Close Stationeers and run your installer</h3>
+            <p>On <strong>Windows</strong>, double-click <code>Stationeers-Setup.exe</code>. If you downloaded the ZIP, extract it first.</p>
+            <p>For <strong>Linux</strong>, extract the <code>.tar.gz</code> archive. On <strong>Steam Deck</strong>, switch to Desktop Mode first. Run <code>Install.sh</code> as a program, or open a terminal in the extracted folder and run <code>sh Install.sh</code>.</p>
+            <p>If you chose the single Python file instead, run <code>python3 Stationeers-Setup-Linux.pyz</code> in its download folder.</p>
           </li>
           <li>
             <h3>Check the Steam folder</h3>
-            <p>On a fresh installation, setup starts automatically. If a loader is already installed, review the folder and select <strong>Check and install</strong>.</p>
+            <p>Setup looks for Stationeers in your Steam libraries. If asked, confirm the folder containing <code>rocketstation.exe</code>. On Windows, setup starts automatically for a new BepInEx installation.</p>
+          </li>
+          <li id="proton">
+            <h3>On Linux and Steam Deck, set up Proton</h3>
+            <p>If the game’s Proton prefix is available and idle, setup can offer to configure <code>winhttp</code> for you. If setup says it’s already configured, skip this step.</p>
+            <p>For manual setup, open <strong>Stationeers → Properties → General → Launch Options</strong> in Steam. If the field is empty, paste this line.</p>
+            <code class="command">WINEDLLOVERRIDES="winhttp=n,b" %command%</code>
+            <p>Keep any existing game arguments after <code>%command%</code>. If your options already include <code>%command%</code>, put the override at the start and keep just one <code>%command%</code>. If you already set <code>WINEDLLOVERRIDES</code>, add <code>winhttp=n,b</code> to its list with a semicolon.</p>
           </li>
           <li>
-            <h3>Look for “Ready to play”</h3>
-            <p>Select <strong>Finish</strong>. The next time you start Stationeers from Steam, look for LaunchPad at the bottom of the loading screen.</p>
+            <h3>Start the game when you’re ready</h3>
+            <p>Setup leaves Stationeers closed. The next time you start it from Steam, look for LaunchPad at the bottom of the loading screen.</p>
           </li>
         </ol>
       </div>
       <aside aria-labelledby="needs">
         <h3 id="needs">System requirements</h3>
         <ul>
-          <li>64-bit Windows</li>
-          <li>.NET Framework 4.7.2 or later</li>
+          <li><strong>Windows x64</strong> with .NET Framework 4.7.2 or later</li>
+          <li><strong>Linux or Steam Deck</strong> with Proton, Python 3.8 or later and either Zenity, KDialog or a terminal</li>
+        </ul>
+        <h3>On either platform</h3>
+        <ul>
           <li>Stationeers installed through Steam</li>
           <li>Write access to the game folder</li>
           <li>Internet access to GitHub</li>
@@ -133,23 +159,29 @@ layout: null
         <div>
           <details open>
             <summary>What if setup can’t find Stationeers?</summary>
-            <p>Right-click Stationeers in your Steam library and choose <strong>Manage → Browse local files</strong>. In the setup file picker, select <code>rocketstation.exe</code> from that folder.</p>
+            <p>Right-click Stationeers in your Steam library and choose <strong>Manage → Browse local files</strong>. Use that folder when prompted. On Windows, select <code>rocketstation.exe</code> inside it.</p>
+          </details>
+          <details>
+            <summary>Why does Linux setup install Windows files?</summary>
+            <p>Proton runs the Windows version of Stationeers. The Linux installer sets up the Windows x64 BepInEx loader and LaunchPad client for that game. If LaunchPad is missing at startup, check the <a href="#proton">Proton launch option</a>.</p>
           </details>
           <details>
             <summary>Where does LaunchPad go?</summary>
-            <p>Setup installs BepInEx beside <code>rocketstation.exe</code> and extracts the LaunchPad client into <code>BepInEx\plugins\StationeersLaunchPad</code>. It creates the plugin, configuration and patcher folders. BepInEx generates its configuration and log when you next play.</p>
+            <p>Setup installs BepInEx beside <code>rocketstation.exe</code> and extracts the LaunchPad client into <code>BepInEx/plugins/StationeersLaunchPad</code>. It creates the plugin, configuration and patcher folders. BepInEx generates its configuration and log when you next play.</p>
           </details>
           <details>
             <summary>How do I update an existing installation?</summary>
-            <p>Close the game, run setup again and choose <strong>Check and install</strong>. It skips matching files, keeps your other plugins and backs up files it replaces.</p>
+            <p>Close the game and run setup again. Confirm the installation when prompted. On Windows, select <strong>Check and install</strong>. Setup skips matching files, keeps your other plugins and backs up files it replaces.</p>
+            <p>If GitHub limits version checks, fresh Linux installs can use the tested releases with checksums built into setup. For an existing installation, try the update again later.</p>
           </details>
           <details>
             <summary>What if setup detects a conflicting loader?</summary>
-            <p>Move the old StationeersMods loader or duplicate LaunchPad copy outside <code>BepInEx\plugins</code> and retry. Keep <code>StationeersMods.Interface.dll</code> and <code>StationeersMods.Shared.dll</code> inside the LaunchPad folder. Those files belong there.</p>
+            <p>Move the old StationeersMods loader or duplicate LaunchPad copy outside <code>BepInEx/plugins</code> and retry. Keep <code>StationeersMods.Interface.dll</code> and <code>StationeersMods.Shared.dll</code> inside the LaunchPad folder. Those files belong there.</p>
           </details>
           <details>
             <summary>Where can I find the setup log and backups?</summary>
-            <p>Paste <code>%LOCALAPPDATA%\StationeersSetup</code> into File Explorer. Open the latest dated folder for the log and downloads. If files were replaced, their previous versions are in <code>Backup</code>. Close Stationeers before restoring files.</p>
+            <p>On Windows, paste <code>%LOCALAPPDATA%\StationeersSetup</code> into File Explorer. On Linux or Steam Deck, open <code>~/.local/state/stationeers-one-click/</code> or, if you set a custom state directory, <code>$XDG_STATE_HOME/stationeers-one-click/</code>.</p>
+            <p>Open the most recent setup folder for the log, downloads and any backups. Close Stationeers before restoring files.</p>
           </details>
           <details>
             <summary>Why does Windows show an unknown publisher?</summary>

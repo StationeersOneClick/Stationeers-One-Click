@@ -1,4 +1,4 @@
 title: Stationeers One-Click
-description: Install BepInEx 5 and Stationeers LaunchPad together on Windows without starting the game.
+description: Install BepInEx 5 and Stationeers LaunchPad on Windows, Linux and Steam Deck without starting the game.
 exclude:
   - Quick-start.txt
