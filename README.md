@@ -1,15 +1,15 @@
 # Stationeers One-Click — BepInEx + LaunchPad
 
-**[Stationeers One-Click download page and setup guide](https://stationeersoneclick.github.io/Stationeers-One-Click/)**
+**[Stationeers One-Click download page and setup guide](https://nickcapretta4737-beep.github.io/Stationeers-One-Click/)**
 
 Install **BepInEx 5** and the **Stationeers LaunchPad** client together on Windows, Linux or Steam Deck. Stationeers One-Click finds your Steam library, creates the plugin folder and installs both packages while the game stays closed.
 
 | Platform | Download | Alternative |
 | --- | --- | --- |
-| Windows x64 | [Windows installer](https://github.com/StationeersOneClick/Stationeers-One-Click/releases/latest/download/Stationeers-Setup.exe) | [ZIP with instructions](https://github.com/StationeersOneClick/Stationeers-One-Click/releases/latest/download/Stationeers-Setup.zip) |
-| Linux / Steam Deck with Proton | [Linux installer archive](https://github.com/StationeersOneClick/Stationeers-One-Click/releases/latest/download/Stationeers-Setup-Linux.tar.gz) | [Single-file Python app](https://github.com/StationeersOneClick/Stationeers-One-Click/releases/latest/download/Stationeers-Setup-Linux.pyz) |
+| Windows x64 | [Windows installer](https://github.com/nickcapretta4737-beep/Stationeers-One-Click/releases/latest/download/Stationeers-Setup.exe) | [ZIP with instructions](https://github.com/nickcapretta4737-beep/Stationeers-One-Click/releases/latest/download/Stationeers-Setup.zip) |
+| Linux / Steam Deck with Proton | [Linux installer archive](https://github.com/nickcapretta4737-beep/Stationeers-One-Click/releases/latest/download/Stationeers-Setup-Linux.tar.gz) | [Single-file Python app](https://github.com/nickcapretta4737-beep/Stationeers-One-Click/releases/latest/download/Stationeers-Setup-Linux.pyz) |
 
-[Release notes](https://github.com/StationeersOneClick/Stationeers-One-Click/releases/latest/) · [SHA-256 checksums](https://github.com/StationeersOneClick/Stationeers-One-Click/releases/latest/download/SHA256SUMS.txt)
+[Release notes](https://github.com/nickcapretta4737-beep/Stationeers-One-Click/releases/latest/) · [SHA-256 checksums](https://github.com/nickcapretta4737-beep/Stationeers-One-Click/releases/latest/download/SHA256SUMS.txt)
 
 Version 1.2.1 fixes a Linux desktop dialog warning. The Windows downloads are unchanged from 1.1.0.
 

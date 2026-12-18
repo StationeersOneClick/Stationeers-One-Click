@@ -75,4 +75,4 @@ $XDG_STATE_HOME/stationeers-one-click/ if configured. Close the game and
 Proton before restoring files.
 
 Official project downloads and checksums
-https://github.com/StationeersOneClick/Stationeers-One-Click/releases/latest/
+https://github.com/nickcapretta4737-beep/Stationeers-One-Click/releases/latest/
