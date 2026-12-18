@@ -8,3 +8,8 @@ obj/
 *.user
 *.partial
 .vs/
+__pycache__/
+*.py[cod]
+*.pyz
+*.tar.gz
+/dist/

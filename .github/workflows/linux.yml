@@ -1,0 +1,70 @@
+name: Linux installer
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'linux/**'
+      - 'tests/*.py'
+      - 'tests/smoke_linux.sh'
+      - 'tools/build_linux.py'
+      - '.github/workflows/linux.yml'
+    tags: ['v1.2.0']
+  pull_request:
+    paths:
+      - 'linux/**'
+      - 'tests/*.py'
+      - 'tests/smoke_linux.sh'
+      - 'tools/build_linux.py'
+      - '.github/workflows/linux.yml'
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run offline tests
+        run: python3 -B -m unittest discover -s tests -p 'test_*.py' -v
+      - name: Package the installer and check the shell launcher
+        run: |
+          sh -n linux/Install.sh
+          python3 tools/build_linux.py
+          dist/Stationeers-Setup-Linux.pyz --version
+      - name: Install the official downloads in a temporary Steam library
+        if: github.event_name == 'push'
+        run: bash tests/smoke_linux.sh
+
+  release:
+    if: github.repository_id == '1501047964' && github.ref == 'refs/tags/v1.2.0'
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Rebuild Linux downloads from the verified tag
+        run: python3 tools/build_linux.py
+      - name: Carry forward verified Windows 1.1.0 downloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd dist
+          gh release download v1.1.0 -R "$GITHUB_REPOSITORY" -p Stationeers-Setup.exe -p Stationeers-Setup.zip
+          echo '81f7d4d9426e70747ad9458f71ec5e99c51f58d6c6b12377fb35a3e6d295bd93  Stationeers-Setup.exe' | sha256sum -c -
+          echo 'b5bb2b14f9caba335c08ebf810baafa1f77cff5ac668f6f85f5aa9b7c67d67b4  Stationeers-Setup.zip' | sha256sum -c -
+          sha256sum Stationeers-Setup* > SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+      - name: Stage all files together for publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v1.2.0 -R "$GITHUB_REPOSITORY" --verify-tag --draft \
+            --title 'Stationeers One-Click 1.2.0 — Linux and Steam Deck support' \
+            --notes-file linux/release.md dist/Stationeers-Setup* dist/SHA256SUMS.txt
