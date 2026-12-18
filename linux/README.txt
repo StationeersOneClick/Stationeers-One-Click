@@ -1,4 +1,4 @@
-STATIONEERS ONE-CLICK 1.2.0
+STATIONEERS ONE-CLICK 1.2.1
 Linux and Steam Deck with Proton
 
 Install BepInEx 5 and the LaunchPad client for the Windows version of
@@ -63,6 +63,10 @@ To preview a specific game folder, replace the sample path below.
     sh Install.sh --cli --game-dir "/path/to/Stationeers" --dry-run
 
 UPDATES AND BACKUPS
+
+If Zenity reports an accessibility bus warning after a successful install,
+you can keep playing. It affects desktop prompts. For terminal prompts,
+run sh Install.sh --cli from the extracted folder. Do not use sudo.
 
 Run setup again to check for updates. LaunchPad belongs in
 BepInEx/plugins/StationeersLaunchPad/ inside the game folder.

@@ -20,7 +20,7 @@ import steam
 
 PLUGIN = "BepInEx/plugins/StationeersLaunchPad/StationeersLaunchPad.dll"
 FOLDERS = ("BepInEx/plugins", "BepInEx/config", "BepInEx/patchers")
-VERSION = "1.2.0"
+VERSION = "1.2.1"
 
 
 def _target(game: Path, name: str, directory: bool = False) -> Path:

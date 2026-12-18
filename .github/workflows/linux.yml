@@ -6,14 +6,16 @@ on:
       - 'linux/**'
       - 'tests/*.py'
       - 'tests/smoke_linux.sh'
+      - 'tests/zenity_linux.sh'
       - 'tools/build_linux.py'
       - '.github/workflows/linux.yml'
-    tags: ['v1.2.0']
+    tags: ['v1.2.1']
   pull_request:
     paths:
       - 'linux/**'
       - 'tests/*.py'
       - 'tests/smoke_linux.sh'
+      - 'tests/zenity_linux.sh'
       - 'tools/build_linux.py'
       - '.github/workflows/linux.yml'
 permissions:
@@ -34,12 +36,20 @@ jobs:
           sh -n linux/Install.sh
           python3 tools/build_linux.py
           dist/Stationeers-Setup-Linux.pyz --version
+      - name: Exercise real Zenity dialogs on a virtual display
+        if: github.event_name == 'push'
+        run: |
+          if ! command -v zenity || ! command -v xvfb-run || ! command -v dbus-run-session || ! command -v xauth || ! command -v xprop; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends zenity xvfb xauth dbus-daemon at-spi2-core x11-utils
+          fi
+          bash tests/zenity_linux.sh
       - name: Install the official downloads in a temporary Steam library
         if: github.event_name == 'push'
         run: bash tests/smoke_linux.sh
 
   release:
-    if: github.repository_id == '1501047964' && github.ref == 'refs/tags/v1.2.0'
+    if: github.repository_id == '1501047964' && github.ref == 'refs/tags/v1.2.1'
     needs: test
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -65,6 +75,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create v1.2.0 -R "$GITHUB_REPOSITORY" --verify-tag --draft \
-            --title 'Stationeers One-Click 1.2.0 — Linux and Steam Deck support' \
+          gh release create v1.2.1 -R "$GITHUB_REPOSITORY" --verify-tag --draft \
+            --title 'Stationeers One-Click 1.2.1 — Linux desktop dialog fix' \
             --notes-file linux/release.md dist/Stationeers-Setup* dist/SHA256SUMS.txt

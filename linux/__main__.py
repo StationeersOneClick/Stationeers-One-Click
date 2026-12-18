@@ -1,13 +1,17 @@
 """Desktop and terminal entry point for Stationeers One-Click."""
 
 import argparse
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
 import html
 import os
 from pathlib import Path
+import re
 import shutil
+import stat
 import subprocess
 import sys
+import tempfile
+from urllib.parse import quote
 
 if sys.version_info < (3, 8):
     sys.exit("Stationeers One-Click requires Python 3.8 or newer.")
@@ -31,6 +35,65 @@ class Cancelled(Exception):
     pass
 
 
+# AT-SPI can get a stale root address from the environment or X11. Never
+# change the desktop, relax socket permissions or turn off the user's bridge.
+_ROOT_SOCKET = r"/(?:root/\.cache|run/user/0)/at-spi/bus(?:_[0-9]+(?:\.[0-9]+)?)?"
+_ROOT_ADDRESS = re.compile(r"unix:path=" + _ROOT_SOCKET + r"(?:,guid=[a-fA-F0-9]+)?")
+_ROOT_WARNING = re.compile(
+    r"\(zenity:\d+\): dbind-WARNING \*\*: \d\d:\d\d:\d\d(?:\.\d+)?: "
+    r"Couldn't connect to accessibility bus: Failed to connect to socket "
+    + _ROOT_SOCKET + r": Permission denied"
+)
+
+
+def _user_bus(env):
+    """Use only this user's socket for the current local display, if available."""
+    display = env.get("DISPLAY", "")
+    if not re.fullmatch(r"(?::\d+(?:\.\d+)?)?", display) or env.get("AT_SPI_DISPLAY"):
+        return None
+    uid = os.geteuid()
+    runtime = Path(env.get("XDG_RUNTIME_DIR") or f"/run/user/{uid}")
+    if not runtime.is_absolute():
+        return None
+    path = runtime / "at-spi" / ("bus" + display.replace(":", "_"))
+    try:
+        info = path.lstat()
+        if info.st_uid == uid and stat.S_ISSOCK(info.st_mode) and path.resolve(strict=True) == path:
+            return "unix:path=" + quote(str(path))
+    except (OSError, RuntimeError):
+        pass
+    return None
+
+
+def _zenity_env():
+    env = os.environ.copy()
+    address = env.get("AT_SPI_BUS_ADDRESS", "")
+    if address:
+        entries = [a for a in address.split(";") if not _ROOT_ADDRESS.fullmatch(a)]
+        if entries:
+            env["AT_SPI_BUS_ADDRESS"] = ";".join(entries)
+            return env
+        del env["AT_SPI_BUS_ADDRESS"]
+    elif not env.get("DISPLAY") or env.get("WAYLAND_DISPLAY") or env.get("AT_SPI_DISPLAY"):
+        return env
+    replacement = _user_bus(env)
+    if not replacement:
+        return env
+    if not address:
+        # Only override an X11 property if it actually names the root socket.
+        if not shutil.which("xprop"):
+            return env
+        try:
+            prop = subprocess.run(["xprop", "-root", "AT_SPI_BUS"], capture_output=True,
+                                  text=True, timeout=1, env=env)
+        except (OSError, subprocess.TimeoutExpired, UnicodeError):
+            return env
+        if prop.returncode or not _ROOT_ADDRESS.fullmatch(prop.stdout.partition("=")[2].strip().strip('"')):
+            return env
+    env["AT_SPI_BUS_ADDRESS"] = replacement
+    return env
+
+
 class Interface:
     def __init__(self, terminal):
         self.tool = None
@@ -40,6 +103,24 @@ class Interface:
                 if shutil.which(tool):
                     self.tool = tool
                     break
+        self.env = _zenity_env() if self.tool == "zenity" else None
+        self.accessibility_notice = False
+
+    def _diagnostics(self, text, code):
+        """Keep failures and other diagnostics intact, even on mixed lines."""
+        for line in (text or "").splitlines(keepends=True):
+            if self.tool == "zenity" and code == 0 and _ROOT_WARNING.fullmatch(line.strip()):
+                if not self.accessibility_notice:
+                    self.accessibility_notice = True
+                    # X11 may have supplied the address without xprop installed.
+                    socket = _user_bus(self.env)
+                    if socket and not self.env.get("AT_SPI_BUS_ADDRESS"):
+                        self.env["AT_SPI_BUS_ADDRESS"] = socket
+                    else:
+                        print("Zenity couldn't reach the accessibility service. "
+                              "For terminal prompts, use --cli.", file=sys.stderr)
+            else:
+                sys.stderr.write(line)
 
     def _command(self, kind, message, *extra):
         if self.tool == "zenity":
@@ -48,7 +129,10 @@ class Interface:
         return ["kdialog", "--title", TITLE, "--" + kind, message, *extra]
 
     def _show(self, args, allow_cancel=False):
-        result = subprocess.run(args, stdout=subprocess.PIPE, text=True)
+        result = subprocess.run(args, stdout=subprocess.PIPE, text=True, env=self.env,
+                                stderr=subprocess.PIPE if self.tool == "zenity" else None,
+                                errors="replace")
+        self._diagnostics(result.stderr, result.returncode)
         if result.returncode == 1 and allow_cancel:
             raise Cancelled
         if result.returncode:
@@ -112,7 +196,16 @@ class Interface:
             args = self._command("progress", label, "--pulsate", "--auto-close", "--no-cancel")
         else:
             args = self._command("passivepopup", label, "60")
-        process = subprocess.Popen(args, stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, text=True)
+        # A progress dialog stays open throughout downloads. A file avoids
+        # filling a stderr pipe while we're still sending status updates.
+        with tempfile.TemporaryFile() if self.tool == "zenity" else nullcontext() as errors:
+            with self._progress_process(args, errors) as update:
+                yield update
+
+    @contextmanager
+    def _progress_process(self, args, errors):
+        process = subprocess.Popen(args, stdin=subprocess.PIPE, stdout=subprocess.DEVNULL,
+                                   text=True, stderr=errors, env=self.env)
 
         def update(message):
             if self.tool == "zenity" and process.poll() is None:
@@ -131,6 +224,9 @@ class Interface:
             except subprocess.TimeoutExpired:
                 process.kill()
                 process.communicate()
+            if errors is not None:
+                errors.seek(0)
+                self._diagnostics(errors.read().decode("utf-8", "replace"), process.returncode)
 
     def finish(self, summary, needs_option):
         if not needs_option:
