@@ -11,7 +11,7 @@ Install **BepInEx 5** and the **Stationeers LaunchPad** client together on Windo
 
 [Release notes](https://github.com/StationeersOneClick/Stationeers-One-Click/releases/latest/) · [SHA-256 checksums](https://github.com/StationeersOneClick/Stationeers-One-Click/releases/latest/download/SHA256SUMS.txt)
 
-Version 1.2.0 adds Linux support. The Windows downloads are unchanged from 1.1.0.
+Version 1.2.1 fixes a Linux desktop dialog warning. The Windows downloads are unchanged from 1.1.0.
 
 ## Windows
 
@@ -67,6 +67,7 @@ BepInEx/
 
 ## Updates and troubleshooting
 
+- A Zenity accessibility warning about `/root/.cache/at-spi/bus_0` concerns desktop prompts. If installation completed successfully, you can keep playing. Use `sh Install.sh --cli` for terminal prompts. No permission changes are needed.
 - Run the installer again to check for updates. Matching files are skipped. Setup keeps your other plugins and BepInEx settings. It backs up replaced files, including an incompatible or disabled Doorstop configuration.
 - If GitHub limits version checks during a fresh Linux install, setup can download BepInEx 5.4.23.6 and LaunchPad 1.3.0 and verify both against the SHA-256 hashes included in setup. Existing installations wait for a successful update check.
 - **Windows** keeps logs and downloads in dated folders under `%LOCALAPPDATA%\StationeersSetup`. The **Backup** folder contains replaced files in their original directory structure. Close the game before restoring them.

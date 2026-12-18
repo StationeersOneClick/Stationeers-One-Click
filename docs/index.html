@@ -17,7 +17,7 @@ layout: null
   <meta property="og:description" content="Install both tools with Stationeers closed. Choose Windows or use Proton on Linux and Steam Deck.">
   <meta property="og:image" content="{{ site.github.url | replace: 'http://', 'https://' }}/installed.png">
   <meta property="og:image:alt" content="The Stationeers One-Click window after installing BepInEx 5 and LaunchPad">
-  <link rel="stylesheet" href="styles.css?v=1.2.0">
+  <link rel="stylesheet" href="styles.css?v=1.2.1">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <link rel="sitemap" type="application/xml" href="sitemap.xml">
   <script type="application/ld+json">
@@ -94,11 +94,11 @@ layout: null
               <a class="alternate" href="{{ site.github.repository_url }}/releases/latest/download/Stationeers-Setup.zip">Windows ZIP with guide</a>
             </div>
             <div>
-              <a class="button secondary" href="{{ site.github.repository_url }}/releases/latest/download/Stationeers-Setup-Linux.tar.gz" aria-label="Download Linux and Steam Deck installer, tar.gz, version 1.2.0">
+              <a class="button secondary" href="{{ site.github.repository_url }}/releases/latest/download/Stationeers-Setup-Linux.tar.gz" aria-label="Download Linux and Steam Deck installer, tar.gz, version 1.2.1">
                 <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>
                 </svg>
-                <span>Linux &amp; Steam Deck<small>tar.gz · v1.2.0</small></span>
+                <span>Linux &amp; Steam Deck<small>tar.gz · v1.2.1</small></span>
               </a>
               <a class="alternate" href="{{ site.github.repository_url }}/releases/latest/download/Stationeers-Setup-Linux.pyz">Linux Python file (.pyz)</a>
             </div>
@@ -160,6 +160,10 @@ layout: null
           <details open>
             <summary>What if setup can’t find Stationeers?</summary>
             <p>Right-click Stationeers in your Steam library and choose <strong>Manage → Browse local files</strong>. Use that folder when prompted. On Windows, select <code>rocketstation.exe</code> inside it.</p>
+          </details>
+          <details>
+            <summary>What if Zenity warns about the accessibility bus on Linux?</summary>
+            <p>If setup finished successfully, you can keep playing. No reinstall or permission change is needed. Version 1.2.1 handles stale root accessibility addresses. For terminal prompts, open the extracted folder in a terminal and run <code>sh Install.sh --cli</code>.</p>
           </details>
           <details>
             <summary>Why does Linux setup install Windows files?</summary>
