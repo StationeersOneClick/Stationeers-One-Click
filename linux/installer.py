@@ -164,14 +164,20 @@ def install(game: Path, approved, status: Callable[[str], None]):
             raise RuntimeError(f"{error}\n\nSetup files\n{run}") from error
 
 
+def _fresh(game):
+    return not any((game / name).exists() for name in ("BepInEx", "winhttp.dll", "doorstop_config.ini"))
+
+
 def _install(game, approved, run, status):
-    loader, plugin = packages.fetch(run / "Downloads", status)
+    loader, plugin = packages.fetch(run / "Downloads", status, fresh=_fresh(game))
     files = packages.read_package(loader, plugin=False)
     files.update(packages.read_package(plugin, plugin=True))
     if not _enabled(files["doorstop_config.ini"]):
         raise ValueError("The downloaded Doorstop configuration does not enable BepInEx 5.")
     status("Checking installed files and preparing backups...")
     check_game(game)
+    if loader.pinned and not _fresh(game):
+        raise RuntimeError("An existing installation appeared during the download. Please retry later.")
     changes = []
     for name, data in files.items():
         path = _target(game, name)
@@ -202,7 +208,7 @@ def _install(game, approved, run, status):
     report = {
         "setup": VERSION, "game": str(game),
         "downloads": [dict(version=p.version, url=p.source, sha256=p.sha256,
-                           github_digest_verified=p.verified) for p in (loader, plugin)],
+                           github_digest_verified=p.verified, pinned=p.pinned) for p in (loader, plugin)],
         "replaced": [c.relative for c in changes if c.before is not None],
         "created": [c.relative for c in changes if c.before is None],
     }

@@ -63,6 +63,7 @@ class InstallTests(unittest.TestCase):
 
     def test_clean_install_and_rerun_without_prefix(self):
         run, count, bep, pad, ready, note = self.install()
+        self.assertTrue(self.fetch.call_args.kwargs["fresh"])
         self.assertEqual((count, bep, pad, ready, note), (len(LOADER) + len(PLUGIN), "v5.4", "v1.3", False, MANUAL[2]))
         self.assertEqual(run.parent, self.state / "stationeers-one-click")
         for name, data in {**LOADER, **PLUGIN}.items():
@@ -76,6 +77,7 @@ class InstallTests(unittest.TestCase):
         before = snapshot(self.game)
         with patch.object(installer, "_replace") as replace:
             next_run, count, *_ = self.install()
+            self.assertFalse(self.fetch.call_args.kwargs["fresh"])
             replace.assert_not_called()
         self.assertNotEqual(next_run, run)
         self.assertEqual(count, 0)

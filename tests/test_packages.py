@@ -12,9 +12,11 @@ import zipfile
 from pathlib import Path
 from unittest.mock import patch
 from urllib.request import Request
+from urllib.error import HTTPError
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "linux"))
 from packages import Package, _GitHubRedirect, fetch, read_package
+import packages
 
 
 CORE = "BepInEx/core/BepInEx.dll"
@@ -105,6 +107,28 @@ class DownloadTests(unittest.TestCase):
         bep, _ = fetch(self.dest, self.log.append)
         self.assertFalse(bep.verified)
         self.assertEqual(read_package(bep, False), LOADER)
+
+    def test_rate_limit_only_allows_verified_fresh_install(self):
+        def limited(request, timeout):
+            if request.host == "api.github.com":
+                raise HTTPError(request.full_url, 403, "Rate limit", {"X-RateLimit-Remaining": "0"}, None)
+            return self.respond(request, timeout)
+
+        with patch("packages.build_opener") as opener:
+            opener.return_value.open.side_effect = limited
+            with self.assertRaisesRegex(OSError, "limited"):
+                fetch(self.dest, self.log.append)
+            self.assertFalse(list(self.dest.iterdir()))
+            tested = {repo: (release["tag_name"], asset["name"], asset["size"], asset["digest"][7:])
+                      for repo, release in ((packages._BEP, self.bep), (packages._PAD, self.pad))
+                      for asset in release["assets"]}
+            with patch.dict(packages._TESTED, tested):
+                pair = fetch(self.dest, self.log.append, fresh=True)
+                self.assertTrue(all(p.verified and p.pinned for p in pair))
+                self.assertTrue(any("tested releases" in m for m in self.log))
+                with patch.dict(packages._TESTED, {packages._BEP: (*tested[packages._BEP][:3], "0" * 64)}):
+                    with self.assertRaisesRegex(ValueError, "checksum"):
+                        fetch(self.dest / "corrupt", self.log.append, fresh=True)
 
     def test_invalid_metadata_and_replies_never_saved(self):
         for key, value in [

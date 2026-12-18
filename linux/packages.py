@@ -24,12 +24,29 @@ class Package:
     source: str
     sha256: str
     verified: bool
+    pinned: bool = False
 
 
 _BEP = "BepInEx/BepInEx"
 _PAD = "StationeersLaunchPad/StationeersLaunchPad"
 _ZIP_LIMIT = 64 * 1024 * 1024
 _JSON_LIMIT = 16 * 1024 * 1024
+_TESTED = {
+    _BEP: ("v5.4.23.6", "BepInEx_win_x64_5.4.23.6.zip", 642076,
+           "6c57a714a892efb4e9e1fef63d608a3391f30ec984031c465404e4ee381a0755"),
+    _PAD: ("v1.3.0", "StationeersLaunchPad-client-v1.3.0.zip", 459918,
+           "2b198f40fb5a3b31e51c56c08abc0167c9d1d05ad00098ab6f264d9623f9a61c"),
+}
+
+
+class _RateLimited(OSError):
+    pass
+
+
+def _tested(repo):
+    tag, name, size, sha = _TESTED[repo]
+    return tag, dict(name=name, size=size, digest="sha256:" + sha,
+                     browser_download_url=f"https://github.com/{repo}/releases/download/{tag}/{name}")
 
 
 class _GitHubRedirect(HTTPRedirectHandler):
@@ -58,8 +75,8 @@ def _get(url: str, limit: int, metadata: bool) -> bytes:
             body = response.read(limit + 1)
     except HTTPError as error:
         error.close()
-        if error.code in (403, 429):
-            raise OSError("GitHub denied or rate-limited the request. Try again later.") from error
+        if error.code == 429 or (error.code == 403 and error.headers.get("X-RateLimit-Remaining") == "0"):
+            raise _RateLimited("GitHub limited update checks. Please try again later.") from error
         raise OSError(f"GitHub returned HTTP {error.code}. Please retry.") from error
     if len(body) > limit:
         raise ValueError("GitHub response exceeded the expected size.")
@@ -107,8 +124,8 @@ def _latest(repo: str) -> tuple[str, dict]:
     raise ValueError(f"No compatible stable release found for {repo}.")
 
 
-def _download(repo: str, destination: Path, status: Callable[[str], None]) -> Package:
-    tag, asset = _latest(repo)
+def _download(repo, destination, status, release, pinned) -> Package:
+    tag, asset = release
     path = destination / asset["name"]
     source = asset["browser_download_url"]
     status(f"Downloading {path.name}...")
@@ -128,16 +145,28 @@ def _download(repo: str, destination: Path, status: Callable[[str], None]) -> Pa
     except BaseException:
         path.unlink(missing_ok=True)
         raise
-    return Package(path, tag, source, sha, digest is not None)
+    return Package(path, tag, source, sha, digest is not None, pinned)
 
 
-def fetch(destination: Path, status: Callable[[str], None]) -> tuple[Package, Package]:
+def fetch(destination: Path, status: Callable[[str], None], fresh=False) -> tuple[Package, Package]:
     """Save BepInEx 5 x64 and the LaunchPad client in a fresh run directory."""
     if destination.is_symlink():
         raise ValueError("Cannot download through a linked folder.")
     destination.mkdir(parents=True, exist_ok=True)
     status("Checking official GitHub releases...")
-    return _download(_BEP, destination, status), _download(_PAD, destination, status)
+    try:
+        loader, client = _latest(_BEP), _latest(_PAD)
+        pinned = False
+    except _RateLimited:
+        # A shared connection can exhaust anonymous API requests. Only a new
+        # install can fall back to the exact tested pair, never an update.
+        if not fresh:
+            raise
+        status("GitHub limited update checks. Using the tested releases with pinned SHA-256 hashes.")
+        loader, client = _tested(_BEP), _tested(_PAD)
+        pinned = True
+    return (_download(_BEP, destination, status, loader, pinned),
+            _download(_PAD, destination, status, client, pinned))
 
 
 # Exact names avoid ambiguous Proton case folding, DOS device paths, traversal,
